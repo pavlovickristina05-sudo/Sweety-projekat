@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="sr">
+ <head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Korpa</title>
+ <link rel="stylesheet" href="css/styles.css">
+ <link rel="stylesheet" href="css/cart.css">
+  
+ <style>
+ 
+ .cart-item {
+ display: flex;
+ align-items: center;
+ gap: 16px;
+ padding: 10px;
+ border-bottom: 1px solid #ddd;
+ }
+ .cart-item img {
+ width: 80px;
+ height: 80px;
+ object-fit: cover;
+ border-radius: 10px;
+ }
+ .cart-info {
+ flex-grow: 1;
+ }
+ .ukloni {
+ background: #d9534f;
+ color: white;
+ border: none;
+ border-radius: 5px;
+ padding: 5px 10px;
+ cursor: pointer;
+ }
+ .ukloni:hover {
+ background: #c9302c;
+ }
+ .cart-summary {
+ margin-top: 20px;
+ font-weight: bold;
+ font-size: 1.1rem;
+ }
+ </style>
+ </head>
+ <body>
+
+    <div class="header">
+      <div> 
+        <p><img class="logo" src="photos/logo.png"></p>
+        <div class="container">
+          <div class="tooltip">
+            <div class="dropdown">
+              <button class="menu-button">☰ Meni</button>
+              <div class="dropdown-content">
+                <a href="cake.html">Torte</a>
+                <a href="cart.html">Korpa</a>
+            
+              </div>
+          </div>
+
+ <main class="main">
+ <section class="pt1">
+ <div class="delivery" role="group" aria-label="Opcije dostave">
+ <label>
+ <input type="radio" name="delivery" value="delivery" checked class="delivery-option-input" />
+ Dostava
+ </label>
+
+ <div class="date-delivery">Ponedeljak, 23. oktobar</div>
+ <div class="price-delivery">500 RSD - Dostava</div>
+ </div>
+
+<section class="cart">
+<div class="js-cart-items" aria-live="polite"></div>
+
+<div class="js-cart-items"></div>
+<div class="cart-summary">
+  <strong>Ukupno:</strong>
+  <span class="js-cart-total">0</span> RSD
+  <p class="delivery-price"></p>
+</div>
+</section>
+ </section>
+ </main>
+
+    <div class="end">
+      
+        <div class="pphoto"><img class="phone" src="photos/IMG_0436.jpeg"></div> 
+        <div class="p"><p class="number">    +381 64 123 4567</p></div>
+        
+        <div class="iphoto"><img class="instagram-photo" src="photos/IMG_0437.jpeg"></div>
+        <div class="i">  <p class="instagram"> sweety.xo </p></div>
+        <div class="mphoto"><img class="mail-photo" src="photos/IMG_0438.jpeg"></div>
+        <div class="m"><p class="mail">   sweety@gmail.com</p></div>
+    </div>
+ </footer>
+
+<div class="js-product-grid"></div>
+ <script src="js/product.js"></script>
+ <script>
+ (function () {
+ 'use strict';
+
+ function formatNumber(n) {
+ try {
+ return Number(n).toLocaleString('sr-RS');
+ } catch (e) {
+ return n;
+ }
+ }
+
+ function updateCartUI() {
+ let cart = JSON.parse(localStorage.getItem('cart')) || [];
+ const container = document.querySelector('.js-cart-items');
+ const totalEl = document.querySelector('.js-cart-total');
+
+ if (!container || !totalEl) return;
+
+ container.innerHTML = '';
+ let total = 0;
+
+ if (cart.length === 0) {
+ container.innerHTML = '<p>Vaša korpa je prazna </p>';
+ totalEl.textContent = '0';
+ return;
+ }
+
+ const frag = document.createDocumentFragment();
+
+ cart.forEach(item => {
+ const quantity = Number(item.quantity) || 1;
+ const price = Number(item.price) || 0;
+ const subtotal = quantity * price;
+ total += subtotal;
+
+ const itemWrap = document.createElement('div');
+ itemWrap.className = 'cart-item';
+
+ 
+const img = document.createElement('img');
+
+img.src = item.photo ? `productphoto/${item.photo}` :
+
+img.alt = item.name || 'Proizvod';
+
+
+ const infoWrap = document.createElement('div');
+ infoWrap.className = 'cart-info';
+
+ const title = document.createElement('strong');
+ title.textContent = item.name || 'Bez naziva';
+
+ const details = document.createElement('p');
+ details.textContent = `${quantity} x ${formatNumber(price)} RSD = ${formatNumber(subtotal)} RSD`;
+
+ infoWrap.appendChild(title);
+ infoWrap.appendChild(details);
+
+ const removeBtn = document.createElement('button');
+ removeBtn.className = 'remove';
+ removeBtn.setAttribute('data-name', item.name);
+ removeBtn.type = 'button';
+ removeBtn.textContent = 'Ukloni';
+
+ itemWrap.appendChild(img);
+ itemWrap.appendChild(infoWrap);
+ itemWrap.appendChild(removeBtn);
+
+ frag.appendChild(itemWrap);
+ });
+
+ container.appendChild(frag);
+ totalEl.textContent = String(total);
+
+ let totalValue = Number(totalEl.textContent);
+ let subtotalD = totalValue + 500;
+ let deliveryPriceEl = document.querySelector('.delivery-price');
+ deliveryPriceEl.textContent = `Cena sa dostavom ${subtotalD} RSD`;
+
+ container.removeEventListener('click', onContainerClick);
+ container.addEventListener('click', onContainerClick);
+ }
+
+ function onContainerClick(e) {
+ const btn = e.target.closest('button.remove');
+ if (!btn) return;
+
+ let cart = JSON.parse(localStorage.getItem('cart')) || [];
+ const name = btn.dataset.name;
+ cart = cart.filter(item => item.name !== name);
+ localStorage.setItem('cart', JSON.stringify(cart));
+ updateCartUI();
+ }
+
+ document.addEventListener('DOMContentLoaded', updateCartUI);
+ })();
+ </script>
+ 
+
+
+ <script src="js/order.js"></script>
+
+ 
+
+ </body>
+</html>

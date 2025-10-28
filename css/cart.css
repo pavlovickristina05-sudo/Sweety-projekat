@@ -1,0 +1,101 @@
+.body{
+  background-color: beige;
+  font-family: Arial;
+}
+.photo{
+  background-color: white;
+  border-style: solid;
+  border-color: rgb(83, 0, 0);
+  padding: 10px;
+}
+.delivery{
+  background-color: white;
+  color:rgb(83, 0, 0);
+  font-size: 20px;
+  font-weight: bold;
+}
+.photo{
+  height: 500px;
+  width: 500px;
+}
+.price{
+  color: green;
+}
+.total{
+  background-color: rgb(83, 0, 0);
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  border-style: solid;
+}
+.order{
+  background-color: rgb(220, 100, 120);
+  color:white;
+  border: none;
+  padding: 5px 10px;
+  font-weight: bold;
+  width: 70px;
+  height: 30px;
+  border-radius: 15px;
+}
+.order:hover{
+  background-color: rgb(83, 0, 0);
+}
+.remove{
+  background-color: rgb(83, 0, 0);
+  color: white;
+  border: none; 
+  font-weight: bold;
+  font-size: 15px;
+  padding: 10px;
+  border-radius: 10px;
+}
+  .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .cart-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .cart-info {
+        flex-grow: 1;
+      }
+
+      .remove {
+        background: #d9534f;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 10px;
+        cursor: pointer;
+      }
+
+      .remove:hover {
+        background: #c9302c;
+      }
+
+      .cart-summary {
+        margin-top: 20px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        text-align: right;
+        border-top: 2px solid #eee;
+        padding-top: 10px;
+      }
+      .delivery-price{
+        font-family: Arial;
+        margin-top: 20px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        text-align: right;
+        border-top: 2px solid #eee;
+        padding-top: 10px;
+      }
